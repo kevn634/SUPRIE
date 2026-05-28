@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💝 A Special Surprise</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Space+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:100%; height:100%; background:#030309; overflow:hidden; }
+#root { width:100%; height:100%; }
+
+/* ── transition wrappers ── */
+.sw {
+  position:fixed; inset:0; z-index:10;
+  display:flex; align-items:center; justify-content:center;
+}
+.sw.enter { animation: sw-in .55s cubic-bezier(.22,1,.36,1) both; }
+.sw.exit  { animation: sw-out .42s ease-in both; pointer-events:none; }
+@keyframes sw-in  { from{opacity:0;transform:translateY(24px) scale(.96)} to{opacity:1;transform:none} }
+@keyframes sw-out { from{opacity:1;transform:none} to{opacity:0;transform:scale(1.05) translateY(-10px)} }
+
+/* ══ SCREEN 1 ══ */
+.s1 {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  width:100%; height:100%; padding:24px; text-align:center; position:relative; z-index:2;
+}
+.ring {
+  width:190px; height:190px; border-radius:50%;
+  border:1.5px solid rgba(255,215,80,.28);
+  display:flex; align-items:center; justify-content:center;
+  position:relative; margin-bottom:38px;
+  animation:ring-pulse 3s ease-in-out infinite;
+}
+.ring::before,.ring::after {
+  content:''; position:absolute; border-radius:50%;
+  border:1px solid rgba(255,215,80,.1); animation:ring-pulse 3s ease-in-out infinite;
+}
+.ring::before { inset:-17px; animation-delay:.5s; }
+.ring::after  { inset:-34px; animation-delay:1s; }
+@keyframes ring-pulse { 0%,100%{opacity:.5;transform:scale(1)} 50%{opacity:1;transform:scale(1.04)} }
+
+.gift { font-size:82px; animation:gift-bob 2.2s ease-in-out infinite; filter:drop-shadow(0 0 22px rgba(255,200,50,.5)); }
+@keyframes gift-bob { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-10px) rotate(2deg)} }
+
+.s1-title {
+  font-family:'Dancing Script',cursive; font-size:clamp(2.4rem,6vw,4.2rem);
+  color:#ffd84d; text-shadow:0 0 28px rgba(255,210,50,.4); margin-bottom:10px;
+}
+.s1-sub {
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  font-size:clamp(1rem,2.5vw,1.25rem); color:rgba(255,255,255,.4);
+  margin-bottom:42px; letter-spacing:.05em;
+}
+.qlabel {
+  font-family:'Space Mono',monospace; font-size:.68rem;
+  letter-spacing:.2em; color:rgba(255,215,80,.5); margin-bottom:24px;
+}
+.brow { display:flex; gap:16px; align-items:center; flex-wrap:wrap; justify-content:center; }
+
+.byes {
+  padding:15px 54px; background:linear-gradient(135deg,#ffd84d,#ff9a3c);
+  border:none; border-radius:50px; font-family:'Space Mono',monospace;
+  font-weight:700; font-size:.95rem; letter-spacing:.1em; color:#1a0800;
+  cursor:pointer; position:relative; overflow:hidden;
+  box-shadow:0 4px 32px rgba(255,165,40,.3);
+  transition:transform .15s, box-shadow .15s;
+}
+.byes::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.28) 50%,transparent 80%);
+  transform:translateX(-120%); animation:shine 2.8s ease-in-out infinite;
+}
+@keyframes shine { 0%,60%{transform:translateX(-120%)} 40%{transform:translateX(120%)} }
+.byes:hover { transform:scale(1.06); box-shadow:0 4px 52px rgba(255,165,40,.5); }
+.byes:active { transform:scale(.97); }
+
+.bno {
+  padding:13px 34px; background:transparent;
+  border:1.5px solid rgba(255,255,255,.16); border-radius:50px;
+  font-family:'Space Mono',monospace; font-size:.82rem;
+  color:rgba(255,255,255,.28); cursor:pointer;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1), border-color .2s;
+}
+.bno:hover { border-color:rgba(255,100,100,.3); }
+
+/* ══ SCREEN 2 ══ */
+.s2 {
+  position:fixed; inset:0; z-index:2;
+  display:flex; align-items:center; justify-content:center; padding:20px;
+  background:rgba(0,0,0,.86); backdrop-filter:blur(3px);
+}
+.term {
+  max-width:620px; width:100%;
+  background:rgba(0,8,3,.96);
+  border:1px solid #00ff88; border-radius:6px;
+  padding:26px 34px 34px;
+  box-shadow:0 0 48px rgba(0,255,100,.1), inset 0 0 40px rgba(0,255,100,.02);
+  position:relative; overflow:hidden;
+}
+.term-scan {
+  position:absolute; top:0; left:-100%; width:60%; height:2px;
+  background:linear-gradient(90deg,transparent,#00ff88,transparent);
+  animation:t-scan 3.5s linear infinite;
+}
+@keyframes t-scan { to{left:150%} }
+.term-head {
+  display:flex; align-items:center; gap:8px; margin-bottom:22px;
+  padding-bottom:14px; border-bottom:1px solid rgba(0,255,136,.15);
+}
+.td { width:11px; height:11px; border-radius:50%; }
+.td.r{background:#ff5f57} .td.y{background:#ffbd2e} .td.g{background:#28c840}
+.th-title {
+  font-family:'Space Mono',monospace; font-size:.62rem;
+  letter-spacing:.14em; color:rgba(0,255,136,.5); margin-left:auto;
+}
+pre.ttyped {
+  font-family:'Space Mono',monospace; font-size:.78rem;
+  color:#00ff88; line-height:1.9; white-space:pre-wrap;
+  margin-bottom:18px; min-height:96px;
+}
+.tcursor { animation:cur-blink .8s step-end infinite; }
+@keyframes cur-blink { 50%{opacity:0} }
+
+.qarea { animation:fadein .4s ease both; }
+@keyframes fadein { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+.qlbl {
+  font-family:'Space Mono',monospace; font-size:.62rem;
+  letter-spacing:.14em; color:#00ff88; margin-bottom:8px;
+}
+.tq {
+  font-family:'Space Mono',monospace; font-size:clamp(.8rem,2vw,1rem);
+  color:#aaffcc; border-left:3px solid #00ff88; padding-left:14px;
+  margin-bottom:22px; line-height:1.6;
+}
+.fgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.fbtn {
+  padding:18px 6px; background:rgba(0,255,136,.04);
+  border:1px solid rgba(0,255,136,.2); border-radius:4px;
+  font-family:'Space Mono',monospace; font-size:.72rem; letter-spacing:.06em;
+  color:#aaffcc; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  transition:background .2s, border-color .2s, transform .15s;
+}
+.fbtn:hover { background:rgba(0,255,136,.1); border-color:#00ff88; transform:translateY(-3px); }
+.fbtn:active { transform:scale(.96); }
+.fem { font-size:2rem; }
+
+.denied { text-align:center; padding:18px; animation:dshake .4s ease; }
+@keyframes dshake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-8px)} 40%,80%{transform:translateX(8px)} }
+.dt { font-family:'Space Mono',monospace; font-weight:700; font-size:clamp(1.2rem,4vw,1.9rem); letter-spacing:.1em; color:#ff3366; text-shadow:0 0 18px rgba(255,50,100,.4); }
+.ds { font-family:'Space Mono',monospace; font-size:.62rem; letter-spacing:.14em; color:rgba(255,100,130,.55); margin-top:8px; }
+
+/* ══ SCREEN 3 ══ */
+.s3 {
+  position:fixed; inset:0; z-index:2; overflow-y:auto; overflow-x:hidden;
+  padding:44px 20px 80px; display:flex; flex-direction:column; align-items:center;
+  background:radial-gradient(ellipse at 20% 0%,rgba(255,80,140,.07) 0%,transparent 55%),
+             radial-gradient(ellipse at 80% 90%,rgba(255,180,50,.06) 0%,transparent 55%);
+}
+.bhead { text-align:center; margin-bottom:44px; }
+.bcrn { font-size:2.8rem; display:block; margin-bottom:10px; animation:crown-bob 2s ease-in-out infinite; }
+@keyframes crown-bob { 0%,100%{transform:translateY(0) rotate(-4deg)} 50%{transform:translateY(-10px) rotate(4deg)} }
+.btitle {
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(2.6rem,7vw,4.8rem);
+  background:linear-gradient(135deg,#ff6eb4 0%,#ffd84d 50%,#ff6eb4 100%);
+  background-size:200%; -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text; animation:txt-shine 4s linear infinite; display:block; margin-bottom:6px;
+}
+@keyframes txt-shine { 0%{background-position:200%} 100%{background-position:-200%} }
+.bsub {
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  color:rgba(255,255,255,.38); font-size:1.1rem; letter-spacing:.06em;
+}
+.pgrid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:22px; max-width:840px; width:100%; margin:0 auto;
+}
+.pframe {
+  position:relative; aspect-ratio:4/5; border-radius:3px; overflow:hidden;
+  cursor:pointer; animation:frame-in .6s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes frame-in { from{opacity:0;transform:scale(.9) translateY(18px)} to{opacity:1;transform:none} }
+.pframe:hover .pinner { transform:scale(1.04); }
+.pframe:hover .pcap   { opacity:1; }
+.pinner {
+  width:100%; height:100%; position:relative;
+  transition:transform .4s cubic-bezier(.175,.885,.32,1.275);
+}
+.pinner img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; display:block; }
+.pcr {
+  position:absolute; width:18px; height:18px; z-index:3;
+  transition:width .3s, height .3s;
+}
+.pframe:hover .pcr { width:26px; height:26px; }
+.pcr.tl{top:10px;left:10px;border-top:2px solid;border-left:2px solid}
+.pcr.tr{top:10px;right:10px;border-top:2px solid;border-right:2px solid}
+.pcr.bl{bottom:10px;left:10px;border-bottom:2px solid;border-left:2px solid}
+.pcr.br{bottom:10px;right:10px;border-bottom:2px solid;border-right:2px solid}
+.pframe:nth-child(1){background:linear-gradient(135deg,#180812,#2a1022)} .pframe:nth-child(1) .pcr{border-color:#ff6eb4}
+.pframe:nth-child(2){background:linear-gradient(135deg,#181200,#2a2000)} .pframe:nth-child(2) .pcr{border-color:#ffd84d}
+.pframe:nth-child(3){background:linear-gradient(135deg,#0c0a1a,#18122e)} .pframe:nth-child(3) .pcr{border-color:#a78bfa}
+.pframe:nth-child(4){background:linear-gradient(135deg,#001a0e,#002d1a)} .pframe:nth-child(4) .pcr{border-color:#34d399}
+.pframe:nth-child(5){background:linear-gradient(135deg,#180800,#2a1200)} .pframe:nth-child(5) .pcr{border-color:#f97316}
+.pframe:nth-child(6){background:linear-gradient(135deg,#001018,#001828)} .pframe:nth-child(6) .pcr{border-color:#38bdf8}
+.pph {
+  width:100%; height:100%; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:10px;
+}
+.pph-i { font-size:3rem; opacity:.28; }
+.pph-t { font-family:'Space Mono',monospace; font-size:.6rem; letter-spacing:.15em; color:rgba(255,255,255,.26); }
+.pph-h { font-family:'Space Mono',monospace; font-size:.52rem; letter-spacing:.08em; color:rgba(255,255,255,.17); text-align:center; padding:0 14px; }
+.pcap {
+  position:absolute; bottom:0; left:0; right:0;
+  padding:28px 14px 13px;
+  background:linear-gradient(to top,rgba(0,0,0,.82),transparent);
+  font-family:'Dancing Script',cursive; font-size:1.1rem; color:#fff;
+  z-index:4; opacity:0; transition:opacity .3s;
+}
+.modal {
+  position:fixed; inset:0; z-index:100;
+  background:rgba(0,0,0,0.85); backdrop-filter:blur(5px);
+  display:flex; align-items:center; justify-content:center;
+  animation: modal-in .3s ease; cursor:zoom-out;
+}
+@keyframes modal-in { from{opacity:0} to{opacity:1} }
+.modal-content {
+  width:90vw; max-width:600px; aspect-ratio:4/5;
+  border-radius:6px; overflow:hidden; position:relative;
+  animation: modal-zoom .4s cubic-bezier(0.175,0.885,0.32,1.275);
+  box-shadow: 0 10px 50px rgba(0,0,0,0.5); cursor:default;
+}
+@keyframes modal-zoom { from{transform:scale(0.8);opacity:0} to{transform:scale(1);opacity:1} }
+.modal-content .pinner { transform:none !important; }
+.modal-content .pcr { width:26px; height:26px; }
+.msgcard {
+  max-width:500px; width:100%; margin:50px auto 0;
+  padding:36px 40px; text-align:center;
+  border:1px solid rgba(255,180,150,.16); border-radius:10px;
+  background:rgba(255,80,120,.04);
+  animation:frame-in .8s .6s cubic-bezier(.22,1,.36,1) both;
+}
+.mse { font-size:2.4rem; display:block; margin-bottom:16px; }
+.msgcard p {
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  font-size:1.15rem; line-height:1.9; color:rgba(255,255,255,.62);
+}
+.msgfrom {
+  font-family:'Dancing Script',cursive; font-size:1.5rem;
+  color:#ffd84d; margin-top:18px; display:block;
+}
+
+@keyframes fall {
+  0%   { transform:translateY(0) rotate(0deg); opacity:1; }
+  100% { transform:translateY(110vh) rotate(720deg); opacity:0; }
+}
+.mute-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: 1.5px solid rgba(255,255,255,0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: rgba(255,255,255,0.85);
+  transition: all 0.3s cubic-bezier(0.22,1,0.36,1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.mute-toggle:hover {
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(255,255,255,0.35);
+  color: #fff;
+  transform: scale(1.06);
+}
+.mute-toggle:active {
+  transform: scale(0.95);
+}
+
+/* ── SCREEN THAKALI ── */
+.sth {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+.sth-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2.8rem, 8vw, 4.8rem);
+  color: #ff6eb4;
+  text-shadow: 0 0 30px rgba(255,110,180,0.4);
+  margin-bottom: 8px;
+  animation: float-slow 3s ease-in-out infinite;
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.sth-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 32px;
+}
+
+/* Bubbles */
+.bubble-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: auto;
+  z-index: 1;
+}
+.bubble {
+  position: absolute;
+  bottom: -60px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3) 0%, rgba(255,110,180,0.15) 60%, rgba(255,255,255,0) 100%);
+  box-shadow: inset 0 0 10px rgba(255,255,255,0.4), 0 0 15px rgba(255,110,180,0.15);
+  animation: float-up 6s linear infinite;
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.1s ease;
+}
+.bubble:hover {
+  transform: scale(1.1);
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4) 0%, rgba(255,110,180,0.25) 60%, rgba(255,255,255,0) 100%);
+}
+@keyframes float-up {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.8; }
+  100% { transform: translateY(-110vh) translateX(var(--drift)); opacity: 0; }
+}
+
+/* Popups */
+.wish-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 16px 20px;
+  max-width: 280px;
+  width: 90%;
+  position: absolute;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  animation: popup-entrance 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+  z-index: 5;
+}
+@keyframes popup-entrance {
+  from { transform: scale(0.6) rotate(var(--rot-start)); opacity: 0; }
+  to { transform: scale(1) rotate(var(--rot-end)); opacity: 1; }
+}
+.wish-card-close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.4);
+  cursor: pointer;
+}
+.wish-card-close:hover { color: #fff; }
+.wish-card-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: #ffd84d;
+  margin-bottom: 6px;
+}
+.wish-card-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: rgba(255,255,255,0.85);
+}
+
+.sth-proceed {
+  padding: 16px 42px;
+  background: linear-gradient(135deg, #ff6eb4, #ffd84d);
+  border: none;
+  border-radius: 50px;
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  color: #1a020b;
+  cursor: pointer;
+  box-shadow: 0 6px 36px rgba(255,110,180,0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+  z-index: 10;
+  margin-top: 20px;
+}
+.sth-proceed:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 48px rgba(255,110,180,0.5);
+}
+.sth-proceed:active {
+  transform: scale(0.97);
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+/* ── Stars Canvas ── */
+function Stars() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const c = ref.current, x = c.getContext('2d');
+    let stars = [], raf;
+    const resize = () => {
+      c.width = innerWidth; c.height = innerHeight;
+      stars = Array.from({length:220}, () => ({
+        x: Math.random()*innerWidth, y: Math.random()*innerHeight,
+        r: Math.random()*1.4+.2, a: Math.random(),
+        da: (Math.random()-.5)*.007
+      }));
+    };
+    const draw = () => {
+      x.clearRect(0,0,c.width,c.height);
+      stars.forEach(s => {
+        s.a = Math.max(0, Math.min(1, s.a + s.da));
+        if (s.a<=0||s.a>=1) s.da *= -1;
+        x.beginPath(); x.arc(s.x,s.y,s.r,0,Math.PI*2);
+        x.fillStyle = `rgba(255,240,200,${s.a})`; x.fill();
+      });
+      raf = requestAnimationFrame(draw);
+    };
+    resize(); draw();
+    window.addEventListener('resize', resize);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', resize); };
+  }, []);
+  return <canvas ref={ref} style={{position:'fixed',inset:0,width:'100%',height:'100%',zIndex:0,pointerEvents:'none'}} />;
+}
+
+/* ── Audio ── */
+let AC = null;
+const getAC = () => { if (!AC) AC = new (window.AudioContext||window.webkitAudioContext)(); return AC; };
+const tone = (freq, start, dur, type='sine', vol=.18) => {
+  if (window.isAudioMuted) return;
+  const ac = getAC(), o = ac.createOscillator(), g = ac.createGain();
+  o.connect(g); g.connect(ac.destination);
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0, start);
+  g.gain.linearRampToValueAtTime(vol, start+.05);
+  g.gain.linearRampToValueAtTime(0, start+dur*.9);
+  o.start(start); o.stop(start+dur);
+};
+const playBGM = () => {
+  const ac = getAC();
+  const f={C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,Bb4:466.16,C5:523.25};
+  const m=[['C4',.4],['C4',.2],['D4',.6],['C4',.6],['F4',.6],['E4',1],
+           ['C4',.4],['C4',.2],['D4',.6],['C4',.6],['G4',.6],['F4',1],
+           ['C4',.4],['C4',.2],['C5',.6],['A4',.6],['F4',.4],['E4',.4],['D4',1],
+           ['Bb4',.4],['Bb4',.2],['A4',.6],['F4',.6],['G4',.6],['F4',1.2]];
+  let t = ac.currentTime+.1;
+  m.forEach(([n,d]) => { tone(f[n],t,d); t+=d; });
+};
+const playOk = () => { const t=getAC().currentTime; [[523,0],[659,.15],[784,.3],[1047,.45]].forEach(([f,d])=>tone(f,t+d,.4)); };
+const playNo = () => { const t=getAC().currentTime; [[200,0],[170,.22]].forEach(([f,d])=>tone(f,t+d,.3,'sawtooth',.14)); };
+
+/* ── Confetti ── */
+const confetti = () => {
+  const cols=['#ff6eb4','#ffd84d','#a78bfa','#34d399','#f97316','#38bdf8','#ff4a6e'];
+  for (let i=0; i<100; i++) {
+    const el=document.createElement('div');
+    const sz=Math.random()*8+5;
+    el.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:-20px;width:${sz}px;height:${sz*1.5}px;background:${cols[~~(Math.random()*cols.length)]};border-radius:${Math.random()>.5?'50%':'2px'};animation:fall ${Math.random()*2.5+2}s ${Math.random()*1.8}s linear forwards;z-index:999;pointer-events:none;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 5200);
+  }
+};
+
+/* ── Screen 1 ── */
+function S1({ onYes }) {
+  const [noXY, setNoXY] = useState({x:0,y:0});
+  const flee = () => setNoXY({ x:(Math.random()-.5)*200, y:(Math.random()-.5)*100 });
+  return (
+    <div className="s1">
+      <div className="ring">
+        <span className="gift">🎀</span>
+      </div>
+      <h1 className="s1-title">Hey, You! 💛</h1>
+      <p className="s1-sub">A little something special is waiting for you…</p>
+      <p className="qlabel">— ARE YOU EXCITED? —</p>
+      <div className="brow">
+        <button className="byes" onClick={onYes}>✨ YES !</button>
+        <button
+          className="bno"
+          style={{transform:`translate(${noXY.x}px,${noXY.y}px)`,transition:'transform .35s cubic-bezier(.34,1.56,.64,1)'}}
+          onMouseEnter={flee}
+          onClick={flee}
+        >
+          no…
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ── Screen Thakali ── */
+function SThakali({ onProceed }) {
+  const [bubbles, setBubbles] = useState([]);
+  const [popups, setPopups] = useState([]);
+  const nextPopupId = useRef(0);
+  const nextBubbleId = useRef(0);
+
+  // Synthesizes a bubble pop sound
+  const playPop = () => {
+    const now = getAC().currentTime;
+    tone(1200, now, 0.05, 'sine', 0.12);
+    tone(1800, now + 0.02, 0.03, 'sine', 0.08);
+  };
+
+  // Generate bubbles periodically
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const id = nextBubbleId.current++;
+      const size = Math.random() * 40 + 20; // 20px to 60px
+      const left = Math.random() * 100; // 0% to 100%
+      const drift = (Math.random() - 0.5) * 150; // px drift left/right
+      const speed = Math.random() * 3 + 4; // 4s to 7s
+
+      setBubbles(prev => [...prev, { id, size, left, drift, speed }]);
+      
+      // Cleanup bubbles that floated away
+      setTimeout(() => {
+        setBubbles(prev => prev.filter(b => b.id !== id));
+      }, speed * 1000 + 100);
+    }, 450);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const WISHES = [
+    "Wishing you a year filled with wonderful adventures! ✈️🌸",
+    "May your smile shine brighter than a thousand stars! 🌟✨",
+    "You bring so much joy into everyone's lives! 💛🎁",
+    "Happy Birthday, beautiful Thakali! 🎂🎉",
+    "To many more late-night chats and inside jokes! 💬😆",
+    "You are incredibly loved today and forever! 💝🧸",
+    "May all your sweet dreams come true! 🌙🧁"
+  ];
+
+  // Spawn popups periodically
+  useEffect(() => {
+    let index = 0;
+    const interval = setInterval(() => {
+      if (index >= WISHES.length) {
+        clearInterval(interval);
+        return;
+      }
+      
+      const id = nextPopupId.current++;
+      const text = WISHES[index++];
+      
+      // Random coordinates that avoid overlapping center too much
+      const x = Math.random() * 65 + 5; // 5% to 70% left
+      const y = Math.random() * 60 + 10; // 10% to 70% top
+      const rotStart = (Math.random() - 0.5) * 30; // rotation angle
+      const rotEnd = (Math.random() - 0.5) * 12;
+
+      setPopups(prev => [...prev, { id, text, x, y, rotStart, rotEnd }]);
+    }, 1200);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const popBubble = (id) => {
+    playPop();
+    setBubbles(prev => prev.filter(b => b.id !== id));
+  };
+
+  const closePopup = (id) => {
+    setPopups(prev => prev.filter(p => p.id !== id));
+  };
+
+  return (
+    <div className="sth">
+      {/* Interactive Bubbles */}
+      <div className="bubble-container">
+        {bubbles.map(b => (
+          <div
+            key={b.id}
+            className="bubble"
+            onClick={() => popBubble(b.id)}
+            style={{
+              width: `${b.size}px`,
+              height: `${b.size}px`,
+              left: `${b.left}vw`,
+              animationDuration: `${b.speed}s`,
+              '--drift': `${b.drift}px`
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Dynamic Popups */}
+      {popups.map(p => (
+        <div
+          key={p.id}
+          className="wish-card"
+          style={{
+            left: `${p.x}%`,
+            top: `${p.y}%`,
+            '--rot-start': `${p.rotStart}deg`,
+            '--rot-end': `${p.rotEnd}deg`
+          }}
+        >
+          <span className="wish-card-close" onClick={() => closePopup(p.id)}>✕</span>
+          <div className="wish-card-title">✨ BIRTHDAY WISH</div>
+          <div className="wish-card-text">{p.text}</div>
+        </div>
+      ))}
+
+      {/* Main card */}
+      <div style={{ position: 'relative', zIndex: 10, maxWidth: '440px', padding: '32px', background: 'rgba(3,3,9,0.5)', borderRadius: '16px', border: '1px solid rgba(255,110,180,0.15)', backdropFilter: 'blur(12px)', boxShadow: '0 8px 40px rgba(0,0,0,0.6)' }}>
+        <h1 className="sth-title">Happy Birthday Thakali! 🎂</h1>
+        <p className="sth-sub">Pop the floating bubbles and discover sweet wishes just for you ✨</p>
+        <button className="sth-proceed" onClick={onProceed}>
+          Unlock Surprise Vault 🔒
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ── Screen 2 ── */
+function S2({ onSuccess }) {
+  const LINES = "CONNECTING TO SECURE SERVER...\nENCRYPTING CHANNEL...\nIDENTITY SCAN INITIATED...\nAWAITING VERIFICATION...";
+  const [typed, setTyped] = useState('');
+  const [phase, setPhase] = useState('type'); // type | q | denied
+  const timerRef = useRef(null);
+
+  useEffect(() => {
+    // Synthesize the bomb timer beep effect
+    let speed = 1000;
+    const beep = () => {
+      tone(850, getAC().currentTime, 0.08, 'sawtooth', 0.35); // Louder and harsher sound
+      speed = Math.max(120, speed * 0.92); // rise in speed
+      timerRef.current = setTimeout(beep, speed);
+    };
+    // Start beeping after a short delay
+    timerRef.current = setTimeout(beep, 500);
+
+    let i = 0;
+    const iv = setInterval(() => {
+      if (i < LINES.length) setTyped(LINES.slice(0, ++i));
+      else { clearInterval(iv); setTimeout(()=>setPhase('q'), 550); }
+    }, 22);
+    
+    return () => { clearInterval(iv); clearTimeout(timerRef.current); };
+  }, []);
+
+  const check = ok => {
+    if (ok) { playOk(); onSuccess(); }
+    else { playNo(); setPhase('denied'); setTimeout(()=>setPhase('q'), 1600); }
+  };
+
+  return (
+    <div className="s2">
+      <div className="term">
+        <div className="term-scan" />
+        <div className="term-head">
+          <span className="td r"/><span className="td y"/><span className="td g"/>
+          <span className="th-title">IDENTITY_VERIFICATION_v2.4.1</span>
+        </div>
+        <pre className="ttyped">{typed}<span className="tcursor">█</span></pre>
+
+        {phase==='q' && (
+          <div className="qarea">
+            <div className="qlbl">// SECURITY QUESTION — LAYER 01</div>
+            <div className="tq">⚠ &nbsp;What is our family's favourite fruit?</div>
+            <div className="fgrid">
+              {[['apple.png','APPLE',false],['banana.png','BANANA',true],['orange.png','ORANGE',false]].map(([imgSrc,lb,ok])=>(
+                <button key={lb} className="fbtn" onClick={()=>check(ok)}>
+                  <img src={imgSrc} alt={lb} style={{width:'54px', height:'54px', objectFit:'cover', borderRadius:'6px'}} />
+                  <span>[ {lb} ]</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {phase==='denied' && (
+          <div className="denied">
+            <div className="dt">⛔ ACCESS DENIED</div>
+            <div className="ds">INCORRECT RESPONSE — AUTHENTICATION FAILED</div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ── Screen 3 ── */
+const FRAMES = [
+  ['🌸','Our favourite memory'],
+  ['🎂','Birthday cake time'],
+  ['🎉','Always smiling'],
+  ['💛','Pure sunshine'],
+  ['🎀','Our girl'],
+  ['🌟','Forever a star'],
+];
+
+const IMAGE_URLS = [
+  "img1.jpg",
+  "img2.jpg",
+  "img3.jpg",
+  "img4.jpg",
+  "img5.jpg",
+  "img6.jpg"
+];
+
+function S3({ isMuted }) {
+  const [activeFrame, setActiveFrame] = useState(null);
+  useEffect(() => { confetti(); }, []);
+  return (
+    <div className="s3">
+      <audio src="https://querulous-aquamarine-cxhvpooomg.edgeone.app/Urugudhe-Maragudhe%20(mp3cut.net)%20(2).mp3" autoPlay loop muted={isMuted} />
+      <div className="bhead">
+        <span className="bcrn">👑</span>
+        <span className="btitle">Happy Birthday!</span>
+        <p className="bsub">A little gallery made with lots of love ✨</p>
+      </div>
+
+      <div className="pgrid">
+        {FRAMES.map(([icon,cap],i) => (
+          <div key={i} className="pframe" style={{animationDelay:`${i*.1}s`}} onClick={() => setActiveFrame(i)}>
+            <div className="pcr tl"/><div className="pcr tr"/>
+            <div className="pcr bl"/><div className="pcr br"/>
+            <div className="pinner">
+              <img src={IMAGE_URLS[i]} alt="Memory" />
+            </div>
+            <div className="pcap">{cap}</div>
+          </div>
+        ))}
+      </div>
+
+      <div className="msgcard">
+        <span className="mse">💝</span>
+        <p>Every single day with you is a celebration.<br/>You are loved more than words can say —<br/>today and always.</p>
+        <span className="msgfrom">With all our love 💛</span>
+      </div>
+
+      {activeFrame !== null && (
+        <div className="modal" onClick={() => setActiveFrame(null)}>
+          <div className="modal-content" onClick={e => e.stopPropagation()} style={{
+            background: 
+              activeFrame === 0 ? 'linear-gradient(135deg,#180812,#2a1022)' :
+              activeFrame === 1 ? 'linear-gradient(135deg,#181200,#2a2000)' :
+              activeFrame === 2 ? 'linear-gradient(135deg,#0c0a1a,#18122e)' :
+              activeFrame === 3 ? 'linear-gradient(135deg,#001a0e,#002d1a)' :
+              activeFrame === 4 ? 'linear-gradient(135deg,#180800,#2a1200)' :
+              'linear-gradient(135deg,#001018,#001828)'
+          }}>
+            <div className="pcr tl" style={{borderColor: ['#ff6eb4','#ffd84d','#a78bfa','#34d399','#f97316','#38bdf8'][activeFrame]}}/><div className="pcr tr" style={{borderColor: ['#ff6eb4','#ffd84d','#a78bfa','#34d399','#f97316','#38bdf8'][activeFrame]}}/>
+            <div className="pcr bl" style={{borderColor: ['#ff6eb4','#ffd84d','#a78bfa','#34d399','#f97316','#38bdf8'][activeFrame]}}/><div className="pcr br" style={{borderColor: ['#ff6eb4','#ffd84d','#a78bfa','#34d399','#f97316','#38bdf8'][activeFrame]}}/>
+            <div className="pinner">
+              <img src={IMAGE_URLS[activeFrame]} alt="Memory Full" />
+            </div>
+            <div className="pcap" style={{opacity:1}}>{FRAMES[activeFrame][1]}</div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ── App Shell ── */
+function App() {
+  const [cur, setCur] = useState('s1');
+  const [exiting, setExiting] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
+
+  useEffect(() => {
+    window.isAudioMuted = isMuted;
+  }, [isMuted]);
+
+  const go = to => {
+    setExiting(true);
+    setTimeout(() => { setCur(to); setExiting(false); }, 430);
+  };
+
+  return (
+    <div style={{position:'relative',width:'100vw',height:'100vh',background:'#030309',overflow:'hidden'}}>
+      <Stars />
+      <button 
+        className="mute-toggle" 
+        onClick={() => setIsMuted(!isMuted)}
+        title={isMuted ? "Unmute" : "Mute"}
+      >
+        {isMuted ? (
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        ) : (
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        )}
+      </button>
+      {/* key=cur forces React to UNMOUNT old screen and MOUNT new — no background bleed */}
+      <div key={cur} className={`sw ${exiting ? 'exit' : 'enter'}`}>
+        {cur === 's1' && <S1 onYes={()=>{ go('sth'); }} />}
+        {cur === 'sth' && <SThakali onProceed={()=>{ go('s2'); }} />}
+        {cur === 's2' && <S2 onSuccess={()=>go('s3')} />}
+        {cur === 's3' && <S3 isMuted={isMuted} />}
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
